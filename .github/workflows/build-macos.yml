@@ -1,7 +1,7 @@
 name: MacOS
 
-# Run CI only when a release is created, on changes to main branch, or any PR 
-# to main. Do not run CI on any other branch. Also, skip any non-source changes 
+# Run CI only when a release is created, on changes to main branch, or any PR
+# to main. Do not run CI on any other branch. Also, skip any non-source changes
 # from running on CI
 on:
   release:
@@ -49,7 +49,7 @@ jobs:
         uses: actions/cache@v4.0.2
         with:
           path: ${{ github.workspace }}/pygame_mac_deps_${{ matrix.macarch }}
-          # The hash of all files in buildconfig manylinux-build and macdependencies is 
+          # The hash of all files in buildconfig manylinux-build and macdependencies is
           # the key to the cache. If anything changes here, the deps are built again
           key: macdep-${{ hashFiles('buildconfig/manylinux-build/**') }}-${{ hashFiles('buildconfig/macdependencies/*.sh') }}-${{ matrix.macarch }}
 
@@ -80,32 +80,32 @@ jobs:
         # builds on macOS. This needs to be manually kept updated so that each
         # of these builds take roughly the same time
         include:
-          - { 
+          - {
             name: "x86_64 (CPython 3.6 3.10 and above)",
             macarch: x86_64,
             # pattern matches 6 or any 2 digit number
             pyversions: "cp3{6,[1-9][0-9]}-*"
           }
 
-          - { 
+          - {
             name: "x86_64 (Python 3.7)",
             macarch: x86_64,
             pyversions: "cp37-*"
           }
 
-          - { 
+          - {
             name: "x86_64 (Python 3.8)",
             macarch: x86_64,
             pyversions: "?p38-*"
           }
 
-          - { 
+          - {
             name: "x86_64 (Python 3.9)",
             macarch: x86_64,
             pyversions: "?p39-*"
           }
 
-          - { 
+          - {
             name: "arm64 (CPython 3.8 and above)",
             macarch: arm64,
             # pattern matches any number from 8 to 99
@@ -136,7 +136,7 @@ jobs:
       CIBW_BEFORE_BUILD: |
         pip install requests numpy Sphinx "Cython>=3.0,<3.1" setuptools wheel
         python setup.py docs
-        
+
 
       CIBW_TEST_COMMAND: >
         python -m pygame.tests -v --exclude opengl,timing --time_out 300
@@ -161,7 +161,7 @@ jobs:
           key: macdep-${{ hashFiles('buildconfig/manylinux-build/**') }}-${{ hashFiles('buildconfig/macdependencies/*.sh') }}-${{ matrix.macarch }}
 
       - name: Build and test wheels
-        uses: pypa/cibuildwheel@v2.20.0
+        uses: pypa/cibuildwheel@v3.1.1
 
       - uses: actions/upload-artifact@v3
         with:
